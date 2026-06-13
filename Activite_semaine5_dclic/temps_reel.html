@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Horloge en temps réel</title>
+</head>
+<body>
+
+  <h1>Horloge en temps réel</h1>
+
+  <input type="text" id="heure" readonly>
+
+  <script>
+    function afficherHeure() {
+      let maintenant = new Date();
+
+      let h = maintenant.getHours();
+      let m = maintenant.getMinutes();
+      let s = maintenant.getSeconds();
+
+      // Format HH:MM:SS
+      h = h < 10 ? "0" + h : h;
+      m = m < 10 ? "0" + m : m;
+      s = s < 10 ? "0" + s : s;
+
+      document.getElementById("heure").value = h + ":" + m + ":" + s;
+
+      setTimeout(afficherHeure, 1000);
+    }
+
+    afficherHeure();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 2 </title>
+</head>
+<body>
+  <h1>Exercice 2: Boucles</h1>
+
+  <script>
+
+    for (let i = 1; i <= 10; i++) {
+      document.write(i + " ");
+    }
+
+    document.write("<br><br>");
+
+    let somme = 0;
+    let i = 1;
+    while (i <= 100) {
+      somme += i;
+      i++;
+    }
+    document.write("Somme de 1 à 100 : " + somme);
+
+    document.write("<br><br>");
+
+    let secret = Math.floor(Math.random() * 100) + 1;
+    let deviner;
+    do {
+      deviner = prompt("Devinez le nombre (1-100) :");
+      if (deviner < secret) alert("Plus grand !");
+      else if (deviner > secret) alert("Plus petit !");
+    } while (deviner != secret);
+    alert("Bravo ! Nombre trouvé.");
+
+    let n = prompt("Combien de termes Fibonacci ?");
+    let a = 0, b = 1;
+    document.write("<br><br>Fibonacci : ");
+    for (let i = 0; i < n; i++) {
+      document.write(a + " ");
+      let temp = a + b;
+      a = b;
+      b = temp;
+    }
+  </script>
+</body>
+</html>

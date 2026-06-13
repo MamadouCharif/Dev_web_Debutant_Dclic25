@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 5 - Tableaux JavaScript</title>
+</head>
+<body>
+
+  <h1>Exercice 5 : Manipulation de tableaux</h1>
+
+  <p id="initial"></p>
+  <p id="ajout"></p>
+  <p id="suppression"></p>
+  <p id="tri"></p>
+
+  <script>
+    let nombres = [12, 5, 8, 20, 3];
+
+    document.getElementById("initial").textContent =
+      "Tableau initial : " + nombres.join(", ");
+
+    nombres.push(15);
+    document.getElementById("ajout").textContent =
+      "Après ajout de 15 : " + nombres.join(", ");
+
+    let index = nombres.indexOf(8);
+    if (index !== -1) {
+      nombres.splice(index, 1);
+    }
+
+    document.getElementById("suppression").textContent =
+      "Après suppression de 8 : " + nombres.join(", ");
+
+    nombres.sort(function(a, b) {
+      return a - b;
+    });
+
+    document.getElementById("tri").textContent =
+      "Tableau trié (ordre croissant) : " + nombres.join(", ");
+  </script>
+
+</body>
+</html>

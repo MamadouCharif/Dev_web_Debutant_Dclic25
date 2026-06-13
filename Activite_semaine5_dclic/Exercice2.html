@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 2 - Nombres et fonctions</title>
+</head>
+<body>
+
+  <h1>Exercice 2 : Manipulation de nombres</h1>
+
+  <label>Entrez un nombre :</label><br>
+  <input type="number" id="nombre" oninput="calculer()">
+
+  <p id="racine"></p>
+  <p id="arrondi"></p>
+
+  <button onclick="Aleatoire()">Nombre aléatoire (1 à 100)</button>
+  <p id="aleatoire1"></p>
+
+  <button onclick="Aleatoire2(10, 50)">Nombre aléatoire (10 à 50)</button>
+  <p id="aleatoire2"></p>
+
+  <script>
+    function calculer() {
+      let n = document.getElementById("nombre").value;
+
+      if (n !== "") {
+        document.getElementById("racine").textContent =
+          "Racine carrée : " + Math.sqrt(n);
+
+        // Arrondi
+        document.getElementById("arrondi").textContent =
+          "Arrondi à l'entier le plus proche : " + Math.round(n);
+      }
+    }
+
+    function Aleatoire() {
+      let nb = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("aleatoire1").textContent =
+        "Nombre aléatoire : " + nb;
+    }
+
+    function Aleatoire2(min, max) {
+      let nb = Math.floor(Math.random() * (max - min + 1)) + min;
+      document.getElementById("aleatoire2").textContent =
+        "Nombre aléatoire entre " + min + " et " + max + " : " + nb;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice1 chaînes de caractères</title>
+</head>
+<body>
+
+  <h1>Exercice1 : Manipulation de chaînes</h1>
+
+  <label for="texte">Veuillez entrez une chaîne de caractères :</label><br>
+  <input type="text" id="texte" oninput="analyserChaine()">
+
+  <p id="longueur"></p>
+  <p id="sousChaine"></p>
+
+  <script>
+    function analyserChaine() {
+      let chaine = document.getElementById("texte").value;
+
+      document.getElementById("longueur").textContent =
+        "Longueur de la chaîne : " + chaine.length;        // Longueur de la chaîne
+
+
+      let debut = chaine.substring(0, 3);        // Trois  caractères
+
+      document.getElementById("sousChaine").textContent =
+        "Trois premiers caractères : " + debut;
+    }
+  </script>
+
+</body>
+</html>

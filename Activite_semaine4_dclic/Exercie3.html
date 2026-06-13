@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 3 - Logique</title>
+</head>
+<body>
+  <h1>Exercice 3 : Logique</h1>
+
+  <script>
+
+    document.write("Nombres premiers : ");
+    for (let n = 2; n <= 100; n++) {
+      let premier = true;
+      for (let i = 2; i < n; i++) {
+        if (n % i === 0) {
+          premier = false;
+          break;
+        }
+      }
+      if (premier) document.write(n + " ");
+    }
+
+    document.write("<br><br>");
+
+    let nombre = prompt("Entrez un nombre :");
+    document.write("Facteurs : ");
+    for (let i = 1; i <= nombre; i++) {
+      if (nombre % i === 0) {
+        document.write(i + " ");
+      }
+    }
+
+    document.write("<br><br>");
+
+    let somme = 0, count = 0, val;
+    do {
+      val = prompt("Entrez un nombre positif (négatif pour arrêter) :");
+      if (val >= 0) {
+        somme += Number(val);
+        count++;
+      }
+    } while (val >= 0);
+
+    if (count > 0) {
+      document.write("Moyenne : " + (somme / count));
+    }
+
+    document.write("<br><br>");
+
+    let hauteur = 5;
+    for (let i = 1; i <= hauteur; i++) {
+      document.write("*".repeat(i * 2 - 1) + "<br>");
+    }
+  </script>
+</body>
+</html>
